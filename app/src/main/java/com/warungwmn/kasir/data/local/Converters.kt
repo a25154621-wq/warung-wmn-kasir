@@ -2,9 +2,26 @@ package com.warungwmn.kasir.data.local
 
 import androidx.room.TypeConverter
 
+enum class PaymentMethod {
+    CASH, TRANSFER, QRIS, OTHER
+}
+
+enum class PaymentStatus {
+    PAID, UNPAID, PENDING, CANCELLED
+}
+
 class Converters {
-    @TypeConverter fun toMethod(v: String) = PaymentMethod.valueOf(v)
-    @TypeConverter fun fromMethod(v: PaymentMethod) = v.name
-    @TypeConverter fun toStatus(v: String) = PaymentStatus.valueOf(v)
-    @TypeConverter fun fromStatus(v: PaymentStatus) = v.name
+    @TypeConverter
+    fun toMethod(value: String): PaymentMethod =
+        runCatching { PaymentMethod.valueOf(value) }.getOrDefault(PaymentMethod.CASH)
+
+    @TypeConverter
+    fun fromMethod(value: PaymentMethod): String = value.name
+
+    @TypeConverter
+    fun toStatus(value: String): PaymentStatus =
+        runCatching { PaymentStatus.valueOf(value) }.getOrDefault(PaymentStatus.UNPAID)
+
+    @TypeConverter
+    fun fromStatus(value: PaymentStatus): String = value.name
 }
